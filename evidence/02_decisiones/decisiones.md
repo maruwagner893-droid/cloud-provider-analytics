@@ -47,6 +47,8 @@ Para la consulta 4 armamos revenue_by_org_month con clave:((org_id), month), don
 
 Ademas despues de cada carga contamos las filas con SELECT COUNT(*) para comparar con Gold. Esa consulta recorre toda la tabla y Astra avisa que no usa la clave de partición, la usamos solo para verificar la carga y no es una consulta para las áreas. El keyspace se toma del config al conectarse, y en el CQL lo dejamos escrito para que las consultas sean iguales a las del archivo src/serving_cassandra.cql.
 
+La carga no duplica filas aunque se ejecute varias veces, porque en Cassandra un INSERT con la misma clave primaria reemplaza la fila que ya estaba, por eso los conteos siguen dando lo mismo que Gold en cada ejecución.
+
 ## Los eventos sin unit no van a Quarantine
 
 Completamos el campo unit en los eventos que lo traen vacío y no lo enviamos a Quarantine. En los datos pudimos ver que cada métrica siempre usa la misma unidad: donde requests es count, cpu_hours es hours y storage_gb_hours es gb_hours. Por lo que con esa base asumimos que los eventos sin unidad usan la misma que el resto de su métrica y dejamos la marca unit_imputed para saber cuáles se completaron. Esto es una suposición que sale de los datos, no de una especificación del proveedor.Ademas si los enviáramos a Quarantine junto con los costos negativos quedaría afuera el 5,28 % de los eventos y no cumpliríamos el objetivo que habíamos definido de menos del 5 %.
