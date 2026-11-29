@@ -1,6 +1,6 @@
 # Diccionario de datos
 
-En este documento se encuentran las columnas de cada tabla del pipeline, columna por columna, con el campo, el tipo de dato, la descripción con su unidad, de donde sale y si aporta al problema. Los tipos son los de Spark, que son los mismos que se ven con printSchema en el notebook 02, y para Cassandra usamos los del archivo src/serving_cassandra.cql. En la columna "Aporta" ponemos para que se usa ese campo en el pipeline: en que mart o en que consulta de Cassandra termina, o si solo queda guardado. Ademas cuando un valor raro es un error lo aclaramos, y cuando es raro pero válido también. Las reglas de calidad están en evidence/registro_calidad/registro_calidad.md y las decisiones que tomamos en evidence/02_decisiones/decisiones.md.
+En este documento se encuentran las columnas de cada tabla del pipeline, columna por columna, con el campo, el tipo de dato, la descripción con su unidad, de donde sale y si aporta al problema. Los tipos son los de Spark, que son los mismos que se ven con printSchema en el notebook 02, y para Cassandra usamos los del archivo src/serving_cassandra.cql. En la columna aporta ponemos para que se usa ese campo en el pipeline: en que mart o en que consulta de Cassandra termina, o si solo queda guardado. Ademas cuando un valor raro es un error lo aclaramos, y cuando es raro pero válido también. Las reglas de calidad están en evidence/registro_calidad/registro_calidad.md y las decisiones que tomamos en evidence/02_decisiones/decisiones.md.
 
 ## Landing
 
