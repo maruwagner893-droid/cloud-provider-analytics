@@ -98,7 +98,7 @@ Se necesita Python 3, una cuenta de Google para Colab y una cuenta de Astra DB.
 7. Si Colab se reinicia, hay que volver a subir el bundle a /content/, porque esa carpeta se borra. Si en la celda de conexión a Cassandra aparece el error IndexError: list index out of range, es porque falta el bundle: hay que subirlo y ejecutar desde esa celda en adelante.
 8. Para reiniciar el pipeline desde cero, la celda 4 del notebook borra todas las salidas que están en config/pipeline.yml: Bronze, Silver, Quarantine, Gold y los checkpoints. No toca Landing ni el dataset. Hay que tener en cuenta que esta celda se ejecuta con Ejecutar todas, por lo cual cada ejecución completa borra los datos que se generaron antes y los vuelve a crear.
 
-  ## Solución de problemas y plan alternativo
+## Solución de problemas y plan alternativo
 
 - Falta el bundle: si en la celda de conexión a Cassandra aparece IndexError: list index out of range, hay que subir el secure-connect bundle a /content/ y ejecutar desde esa celda en adelante.
 - Falta el token: si Colab muestra un error de que no encuentra el secreto ASTRA_TOKEN, hay que cargarlo en Secretos  con ese nombre exacto y darle acceso al notebook.
