@@ -74,7 +74,7 @@ cloud-provider-analytics/
 - Producto: analiza cómo los clientes usan los servicios (qué recursos usan, cuánto, con qué frecuencia). También ve métricas de NPS (satisfacción del cliente).
 
 ## Documentación
-La documentación detallada de diseño se encuentra en: `docs/`
+La documentación detallada de diseño se encuentra en: docs/. Ademas el diccionario de datos, con las columnas de cada capa y de Cassandra, está en docs/diccionario_datos.md.
 
 ## Evidencias
 Capturas de pantalla, validaciones y decisiones tomadas durante el desarrollo: `evidence/`
