@@ -4,7 +4,7 @@ En este backlog dejamos lo que nos falta para la entrega final del 09/12 donde l
 
 ## Obligatorio
 
-- Armar el diccionario de datos, la presentación y el video.
+- Armar  la presentación y el video.
 - Probar el README desde cero con otra cuenta, para ver que cualquiera lo pueda ejecutar.
 
 ## Hecho
@@ -14,6 +14,7 @@ En este backlog dejamos lo que nos falta para la entrega final del 09/12 donde l
 - Creamos en Cassandra una tabla para cada una de las cinco consultas.
 - Agregamos el manejo de errores con consulta.exception() y una celda de limpieza para reiniciar el pipeline desde cero.
 - Completamos el gobierno con observabilidad y medimos los objetivos de 60 segundos y 30 minutos con dos pruebas.
+- Armamos el diccionario de datos en docs/diccionario_datos.md, con todas las columnas de cada capa y de Cassandra.
 
 ## Deseable
 
