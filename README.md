@@ -97,6 +97,14 @@ Se necesita Python 3, una cuenta de Google para Colab y una cuenta de Astra DB.
 6. Desde el menú Entorno de ejecución, elegir Ejecutar todas. El notebook tarda varios minutos. La última celda corre las pruebas automáticas y tiene que terminar con: Todas las pruebas pasaron. Las rutas y los parámetros:watermark, archivos por micro-lote, regla de costo, factor IQR y keyspace, se leen de config/pipeline.yml.
 7. Si Colab se reinicia, hay que volver a subir el bundle a /content/, porque esa carpeta se borra. Si en la celda de conexión a Cassandra aparece el error IndexError: list index out of range, es porque falta el bundle: hay que subirlo y ejecutar desde esa celda en adelante.
 8. Para reiniciar el pipeline desde cero, la celda 4 del notebook borra todas las salidas que están en config/pipeline.yml: Bronze, Silver, Quarantine, Gold y los checkpoints. No toca Landing ni el dataset. Hay que tener en cuenta que esta celda se ejecuta con Ejecutar todas, por lo cual cada ejecución completa borra los datos que se generaron antes y los vuelve a crear.
+
+  ## Solución de problemas y plan alternativo
+
+- Falta el bundle: si en la celda de conexión a Cassandra aparece IndexError: list index out of range, hay que subir el secure-connect bundle a /content/ y ejecutar desde esa celda en adelante.
+- Falta el token: si Colab muestra un error de que no encuentra el secreto ASTRA_TOKEN, hay que cargarlo en Secretos  con ese nombre exacto y darle acceso al notebook.
+- Colab se desconecta en el medio: hay que volver a subir el bundle y elegir Ejecutar todas; la celda de limpieza borra lo que quedó a medias y el pipeline arranca de cero.
+- Versiones: requirements.txt fija PySpark 4.0.5, que es la versión con la que se probó; el notebook instala PySpark sin fijar la versión, por lo cual Colab puede traer otra más nueva.
+- Plan alternativo para la demo: si en la presentación falla AstraDB o la conexión, mostramos las salidas que quedaron guardadas en el notebook y las capturas de evidence/03_serving_cassandra/ y evidence/04_pipeline_spark/, que tienen los resultados de cada paso y de las cinco consultas.
   
 ## Pruebas
  Las pruebas automáticas están en tests/test_pipeline.py. Se corren después de ejecutar el notebook 02 y la última celda del notebook ya las ejecuta sola. Si se quiere correr desde otra computadora, hay que pararse en la carpeta del repositorio y ejecutar python tests/test_pipeline.py. Ademas las pruebas revisan los conteos de cada capa, las reglas de calidad, Silver de tickets, Gold, los marts de 14 días, revenue, GenAI y tickets, que Gold saque los eventos repetidos, el watermark sobre ingest_ts, la idempotencia y que la latencia sea menor a 60 segundos, y al final dicen si pasaron todas. El detalle se encuentra en docs/pruebas_y_reproducibilidad.md.
