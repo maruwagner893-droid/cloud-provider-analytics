@@ -4,8 +4,17 @@ En este backlog dejamos lo que nos falta para la entrega final del 09/12 donde l
 
 ## Obligatorio
 
-- Armar  la presentación y el video.
+## Obligatorio
+
+- Armar los marts de Gold que faltaban: revenue_by_org_month, tickets_by_org_date y genai_tokens_by_org_date.
+- Pasar support_tickets a Bronze y a Silver, con su regla de Quarantine y el join con customers_orgs.
+- Crear en Cassandra una tabla para cada una de las cinco consultas.
+- Agregar el manejo de errores y una celda de limpieza para reiniciar el pipeline desde cero.
+- Completar el gobierno con observabilidad y medir los objetivos de 60 segundos y 30 minutos.
+- Armar el diccionario de datos.
 - Probar el README desde cero con otra cuenta, para ver que cualquiera lo pueda ejecutar.
+- Armar la presentación ejecutiva y subirla a docs/.
+- Grabar el video y poner su link en el README.
 
 ## Hecho
 
@@ -15,7 +24,9 @@ En este backlog dejamos lo que nos falta para la entrega final del 09/12 donde l
 - Agregamos el manejo de errores con consulta.exception() y una celda de limpieza para reiniciar el pipeline desde cero.
 - Completamos el gobierno con observabilidad y medimos los objetivos de 60 segundos y 30 minutos con dos pruebas.
 - Armamos el diccionario de datos en docs/diccionario_datos.md, con todas las columnas de cada capa y de Cassandra.
-
+- Probamos el README desde cero en Colab con otra cuenta de Google, usando la misma base de Astra, y pasaron todas las pruebas. La captura está en evidence/04_pipeline_spark/18_readme_entorno_limpio.png.
+- Armamos la presentación ejecutiva.
+  
 ## Deseable
 
 - Tenemos que pasar a Bronze y Silver las tablas que todavía no procesamos: resources, marketing_touches y nps_surveys.
