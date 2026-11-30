@@ -112,3 +112,8 @@ Se necesita Python 3, una cuenta de Google para Colab y una cuenta de Astra DB.
 ## Limitaciones
 - El watermark de Bronze va sobre ingest_ts y no sobre timestamp, porque con los archivos como vienen el watermark sobre timestamp descarta el 98,3 % de los eventos. Por eso Bronze no descarta eventos por su fecha y los tardíos se corrigen cuando Gold se vuelve a calcular en batch.
 - En la tabla de la consulta 2 el costo es parte de la clave, así que si se recalcula la misma ventana de 14 días con datos distintos hay que borrar antes esa partición en Cassandra; si no, quedan filas con el costo anterior.
+- Las tablas resources, marketing_touches y nps_surveys no se procesan, porque ninguna de las cinco consultas ni de los marts las usa. Quedan en el backlog como deseable.
+- El NPS fuera de rango (101) no tiene regla en Silver, ya que nps_score no llega a ningún mart ni a Cassandra.
+- Colab borra el secure connect bundle cada vez que se reinicia, por lo cual hay que volver a subirlo.
+- El código está en el notebook 02 y no en archivos .py, salvo calcular_gold que está en src/gold.py.
+- El borrado de Quarantine a los 90 días es la política del gobierno, pero todavía no está implementado.
