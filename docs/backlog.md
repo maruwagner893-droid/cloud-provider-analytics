@@ -24,6 +24,7 @@ En este backlog dejamos lo que nos falta para la entrega final del 09/12 donde l
 - Armamos el diccionario de datos en docs/diccionario_datos.md, con todas las columnas de cada capa y de Cassandra.
 - Probamos el README desde cero en Colab con otra cuenta de Google, usando la misma base de Astra, y pasaron todas las pruebas. La captura está en evidence/04_pipeline_spark/18_readme_entorno_limpio.png.
 - Armamos la presentación ejecutiva.
+- Grabamos el video con la explicación del proyecto y la ejecución del notebook, y pusimos su link en el README.
   
 ## Deseable
 
