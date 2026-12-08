@@ -75,6 +75,7 @@ cloud-provider-analytics/
 
 ## Documentación
 La documentación detallada de diseño se encuentra en: docs/. Ademas el diccionario de datos, con las columnas de cada capa y de Cassandra, está en docs/diccionario_datos.md.
+La presentación ejecutiva está en docs/Cloud_Provider_Analytics_presentacion.pdf.
 
 ## Video
 El video con la explicación del proyecto y la ejecución del notebook está en: https://drive.google.com/file/d/1Q_wJo0tNQXykBXzGpZrEIUsiNpe4wO3e/view?usp=sharing
